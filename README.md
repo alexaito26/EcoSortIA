@@ -7,7 +7,10 @@ EcoSort AI is a collaborative academic prototype combining a recycling-station i
 - [Research motivation](#research-motivation)
 - [Experimental evidence](#experimental-evidence)
 - [System architecture](#system-architecture)
+- [Technology stack](#technology-stack)
+- [Repository structure](#repository-structure)
 - [Installation](#installation)
+- [Development commands](#development-commands)
 - [Limitations and reproducibility](#limitations-and-reproducibility)
 - [Contributions and references](#contributions-and-references)
 
@@ -32,18 +35,22 @@ flowchart LR
 
 See [the project documentation](docs/) for device integration and deployment details. The detector training notebooks are separate from the tracked monorepo; this diagram does not imply that the detector is deployed in the current firmware. A separate local prototype backend loads a checkpoint with the same SHA-256 as the local Model 2 checkpoint, while a project report identifies Model 2 as the selected model.
 
+## Technology stack
+
+The monorepo uses pnpm and Turborepo. The web application uses Next.js, TypeScript and Tailwind CSS, with a progressive web app manifest and service worker. Supabase provides database, authentication, realtime and Edge Function components. Device code includes ESP32 firmware and a Node.js simulator. Deployment configuration for the web application is described in the [deployment guide](docs/deployment.md).
+
 ## Repository structure
 
 - `apps/web/`: Next.js application.
 - `packages/shared/`: shared TypeScript packages.
 - `supabase/`: migrations and server functions.
-- `firmware/`: device firmware.
-- `scripts/`: development and simulation tools.
+- `firmware/`: device firmware, including the ESP32 control application. See [firmware documentation](docs/firmware.md).
+- `scripts/`: development and device-simulation tools.
 - `docs/`: integration and deployment notes.
 
 ## Installation
 
-Requirements: Node.js 24 or later, pnpm 11 and a configured Supabase environment. Review [deployment instructions](docs/deployment.md) and existing migrations before connecting a project.
+Requirements: Node.js 24 or later (see `.nvmrc`), pnpm 11 and a configured Supabase environment. Review [deployment instructions](docs/deployment.md) and existing migrations before connecting a project.
 
 ```bash
 pnpm install
@@ -51,7 +58,18 @@ pnpm install
 pnpm dev
 ```
 
-Use `pnpm test`, `pnpm lint` and `pnpm build` where dependencies and required configuration are available. Firmware setup is documented under `firmware/` and `docs/`.
+## Development commands
+
+| Command | Purpose |
+| --- | --- |
+| `pnpm dev` | Run development tasks. |
+| `pnpm build` | Build packages and applications. |
+| `pnpm lint` | Run configured lint tasks. |
+| `pnpm typecheck` | Run configured TypeScript checks. |
+| `pnpm test` | Run configured tests. |
+| `pnpm format` | Format supported files with Prettier. |
+
+These commands require installed dependencies and appropriate configuration. Firmware setup is documented under `firmware/` and `docs/`.
 
 ## Limitations and reproducibility
 
@@ -59,4 +77,4 @@ The local notebooks reference Google Drive paths and unpinned installations, and
 
 ## Contributions and references
 
-EcoSort AI is a collaborative project. The full contributor list and contribution boundaries require confirmation before publication. Repository ownership belongs to the original maintainers. The experiments use [Ultralytics YOLO](https://docs.ultralytics.com/); the web application uses [Next.js](https://nextjs.org/docs) and [Supabase](https://supabase.com/docs). Dataset citations and third-party licence information remain to be verified.
+EcoSort AI is a collaborative academic project originally maintained in [alexaito26/EcoSortIA](https://github.com/alexaito26/EcoSortIA). Sury Delgado contributed to AI model development, including training and comparing object-detection models. The web application, device firmware, cloud integration and other project work reflect contributions from the wider team. The complete contributor list and individual roles remain to be confirmed before publication. The experiments use [Ultralytics YOLO](https://docs.ultralytics.com/); the web application uses [Next.js](https://nextjs.org/docs) and [Supabase](https://supabase.com/docs). Dataset citations and third-party licence information remain to be verified.
